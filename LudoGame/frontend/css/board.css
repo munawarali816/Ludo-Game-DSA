@@ -1,0 +1,16 @@
+/* =============================================
+   BOARD CANVAS
+   ============================================= */
+#ludo-board {
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    cursor: pointer;
+    display: block;
+    /* Scale to fit remaining space after top-bar (48px) + bottom-bar (110px) */
+    max-height: calc(100vh - 48px - 110px - 28px);
+    max-width:  calc(100vw - 300px);
+    width: auto;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+#ludo-board:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.75); }

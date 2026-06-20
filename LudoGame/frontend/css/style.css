@@ -1,0 +1,605 @@
+/* =============================================
+   GLOBAL STYLES
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --red:    #e63946;
+    --green:  #2dc653;
+    --blue:   #4a90d9;
+    --yellow: #f4b942;
+    --bg:     #1a1a2e;
+    --surface:#16213e;
+    --card:   #0f3460;
+    --text:   #e0e0e0;
+    --muted:  #8892a4;
+    --border: #2a3a5c;
+    --accent: #e94560;
+    --shadow: 0 4px 20px rgba(0,0,0,0.4);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =============================================
+   SCREENS
+   ============================================= */
+.screen          { display: none; width: 100%; height: 100vh; flex-direction: column; }
+.screen.active   { display: flex; }
+
+/* =============================================
+   LOBBY
+   ============================================= */
+#screen-lobby {
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.lobby-container {
+    text-align: center;
+    width: 460px;
+    padding: 36px 40px;
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: 10px;
+    background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.player-setup h2 {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.player-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.player-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    padding: 9px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.player-slot .color-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.player-slot input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+}
+.player-slot input::placeholder { color: var(--muted); }
+
+.bot-toggle {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.bot-toggle.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.btn-remove {
+    background: none; border: none;
+    color: var(--muted); cursor: pointer;
+    font-size: 1rem; padding: 0 3px;
+    transition: color 0.2s;
+}
+.btn-remove:hover { color: var(--red); }
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), #c0392b);
+    color: white;
+    box-shadow: 0 4px 15px rgba(233,69,96,0.3);
+}
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233,69,96,0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-outline:hover:not(:disabled) { background: var(--card); border-color: var(--accent); }
+
+.btn-add {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    width: 100%;
+    margin-bottom: 16px;
+}
+.btn-add:hover { border-color: var(--accent); color: var(--text); }
+
+.btn-large { width: 100%; padding: 13px; font-size: 1rem; }
+
+.btn-roll {
+    background: linear-gradient(135deg, #f4d03f, #e67e22);
+    color: #1a1a2e;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(244,208,63,0.3);
+    white-space: nowrap;
+}
+.btn-roll:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(244,208,63,0.5);
+}
+.btn-roll:disabled { opacity: 0.4; }
+
+.btn-sm {
+    padding: 6px 14px; font-size: 0.8rem;
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-sm:hover { background: var(--border); }
+
+.lobby-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* =============================================
+   SERVER NOTICE
+   ============================================= */
+.server-notice {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.status-dot.online  { background: var(--green); }
+.status-dot.offline { background: var(--red);   }
+
+/* =============================================
+   GAME SCREEN
+   ============================================= */
+#screen-game {
+    flex-direction: column;
+    background: var(--bg);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.game-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, var(--red), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.turn-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform:scale(1); opacity:1; }
+    50%      { transform:scale(1.35); opacity:0.7; }
+}
+
+/* =============================================
+   MAIN GAME LAYOUT
+   ============================================= */
+.game-layout {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 16px 4px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ── Avatar columns ── */
+.avatar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 130px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+/* ── Center board ── */
+.center-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 0;
+}
+
+/* =============================================
+   AVATAR CARDS
+   ============================================= */
+.avatar-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px 10px;
+    text-align: center;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+    position: relative;
+}
+
+.avatar-card.empty   { display: none; }
+
+.avatar-card.active-turn {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(233,69,96,0.35);
+    transform: scale(1.04);
+}
+
+.avatar-card.winner-card {
+    border-color: gold;
+    box-shadow: 0 0 20px rgba(255,215,0,0.5);
+}
+
+/* Dice badge floated onto active card */
+.active-dice-badge {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 32px; height: 32px;
+    background: white;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    animation: dicePop 0.3s ease;
+}
+
+@keyframes dicePop {
+    from { transform: scale(0.5); opacity:0; }
+    to   { transform: scale(1);   opacity:1; }
+}
+
+.avatar-emoji {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.avatar-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+}
+
+.avatar-color-bar {
+    height: 3px;
+    border-radius: 2px;
+    margin: 6px auto 6px;
+    width: 60%;
+}
+
+.avatar-pieces {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.avatar-piece {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+}
+.avatar-piece.home     { opacity: 0.3; }
+.avatar-piece.active   { opacity: 1; }
+.avatar-piece.finished { border-color: gold; cursor: default; }
+
+/* Highlighted = legally movable for the current dice roll.
+   This is the ONLY visual cue for piece selection now that the
+   popup has been removed — it must read clearly at a glance. */
+.avatar-piece.movable  {
+    animation: glow 0.9s infinite alternate;
+    cursor: pointer;
+    border-color: white;
+    transform: scale(1.15);
+}
+.avatar-piece.movable:hover {
+    transform: scale(1.35);
+}
+.avatar-piece.movable:active {
+    transform: scale(1.05);
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 3px 1px rgba(255,255,255,0.25); }
+    to   { box-shadow: 0 0 12px 5px rgba(255,255,200,0.85); }
+}
+
+/* =============================================
+   SELECTION HINT
+   Shown above the dice/log area whenever the
+   current human player has highlighted pieces
+   waiting to be clicked.
+   ============================================= */
+.selection-hint {
+    width: 100%;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    background: linear-gradient(135deg, #fff3a3, #ffe066);
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin-bottom: 4px;
+    animation: hintPulse 1.4s infinite;
+    display: none;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 1;   }
+    50%      { opacity: 0.7; }
+}
+
+.avatar-progress {
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+.bot-label {
+    font-size: 0.62rem;
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 4px;
+    padding: 1px 5px;
+    display: inline-block;
+    margin-top: 3px;
+}
+
+/* =============================================
+   BOTTOM BAR — DICE
+   ============================================= */
+.bottom-bar {
+    flex-shrink: 0;
+    height: 110px;
+    padding: 6px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.dice-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 640px;
+}
+
+.dice-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.dice {
+    width: 56px; height: 56px;
+    background: white;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 0 0 1.5px rgba(0,0,0,0.08);
+}
+
+.dice.rolling { animation: diceRoll 0.45s ease; }
+
+@keyframes diceRoll {
+    0%   { transform: rotate(0deg)   scale(1);   }
+    25%  { transform: rotate(90deg)  scale(1.1); }
+    50%  { transform: rotate(180deg) scale(0.9); }
+    75%  { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1);   }
+}
+
+.dice-face { font-size: 2rem; color: #1a1a2e; user-select: none; }
+
+/* =============================================
+   GAME LOG
+   ============================================= */
+.game-log {
+    flex: 1;
+    height: 88px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    overflow-y: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+.game-log p          { margin-bottom: 3px; line-height: 1.4; }
+.game-log .log-event   { color: var(--text);   }
+.game-log .log-capture { color: var(--red);    }
+.game-log .log-bonus   { color: var(--yellow); }
+.game-log .log-win     { color: gold; font-weight: bold; }
+.game-log .log-bot     { color: var(--blue); font-style: italic; }
+
+/* =============================================
+   WIN SCREEN
+   ============================================= */
+#screen-win {
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #1a1a2e, #0f3460);
+}
+
+.win-container { text-align: center; animation: winEntrance 0.5s ease; }
+
+@keyframes winEntrance {
+    from { transform: scale(0.5); opacity:0; }
+    to   { transform: scale(1);   opacity:1; }
+}
+
+.trophy { font-size: 5rem; margin-bottom: 14px; animation: bounce 1s infinite; }
+@keyframes bounce {
+    0%,100% { transform: translateY(0);    }
+    50%     { transform: translateY(-18px); }
+}
+
+#win-title   { font-size: 2.2rem; font-weight: 900; margin-bottom: 8px; }
+#win-subtitle{ color: var(--muted); margin-bottom: 28px; }
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    min-width: 260px;
+    box-shadow: var(--shadow);
+    animation: modalIn 0.2s ease;
+}
+@keyframes modalIn {
+    from { transform: scale(0.88); opacity:0; }
+    to   { transform: scale(1);    opacity:1; }
+}
+
+.modal h3       { margin-bottom: 18px; font-size: 1rem; }
+.piece-options  { display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; }
+
+.piece-opt-btn {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    font-weight: 700; font-size: 0.8rem;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.piece-opt-btn:hover {
+    transform: scale(1.18);
+    box-shadow: 0 0 16px rgba(255,255,255,0.4);
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

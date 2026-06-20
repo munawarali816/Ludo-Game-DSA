@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/board.css">
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+
+<!-- ==================== LOBBY SCREEN ==================== -->
+<div id="screen-lobby" class="screen active">
+    <div class="lobby-container">
+        <h1 class="logo">LUDO</h1>
+        <p class="subtitle">Classic Board Game</p>
+
+        <div class="player-setup">
+            <h2>Players</h2>
+            <div class="player-slots" id="player-slots"></div>
+            <button class="btn btn-add" id="btn-add-player">+ Add Player</button>
+        </div>
+
+        <div class="lobby-actions">
+            <button class="btn btn-primary btn-large" id="btn-start-game" disabled>
+                Start Game
+            </button>
+            <button class="btn btn-outline btn-large" id="btn-vs-computer">
+                ⚙ Play vs Computer
+            </button>
+        </div>
+
+        <div class="server-notice">
+            <span id="server-status" class="status-dot offline"></span>
+            Backend:&nbsp;<span id="server-url">localhost:8080</span>
+            &nbsp;|&nbsp;
+            <button class="btn btn-sm" id="btn-demo">Quick Demo</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== GAME SCREEN ==================== -->
+<div id="screen-game" class="screen">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="turn-indicator" id="turn-indicator">
+            <span class="turn-dot" id="turn-dot"></span>
+            <span id="turn-name">Player 1's Turn</span>
+        </div>
+        <h1 class="game-title">LUDO</h1>
+        <button class="btn btn-sm" id="btn-menu">Menu</button>
+    </div>
+
+    <!-- Main layout: avatars + board -->
+    <div class="game-layout">
+
+        <!-- Left avatars (Red, Blue) -->
+        <div class="avatar-col left-col">
+            <div class="avatar-card" id="avatar-0"></div>
+            <div class="avatar-card" id="avatar-2"></div>
+        </div>
+
+        <!-- Center: board canvas -->
+        <div class="center-panel">
+            <canvas id="ludo-board" width="600" height="600"></canvas>
+        </div>
+
+        <!-- Right avatars (Green, Yellow) -->
+        <div class="avatar-col right-col">
+            <div class="avatar-card" id="avatar-1"></div>
+            <div class="avatar-card" id="avatar-3"></div>
+        </div>
+
+    </div>
+
+    <!-- Bottom bar: floating dice anchored to current player -->
+    <div class="bottom-bar">
+        <div class="dice-area" id="dice-area">
+            <div class="dice-wrap">
+                <div class="dice" id="dice-display">
+                    <div class="dice-face" id="dice-face">⚀</div>
+                </div>
+                <button class="btn btn-roll" id="btn-roll" disabled>🎲 Roll</button>
+            </div>
+            <div class="game-log" id="game-log">
+                <p>Welcome to Ludo! Set up players to begin.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==================== WIN SCREEN ==================== -->
+<div id="screen-win" class="screen">
+    <div class="win-container">
+        <div class="trophy">🏆</div>
+        <h1 id="win-title">Player Wins!</h1>
+        <p id="win-subtitle">Congratulations!</p>
+        <button class="btn btn-primary btn-large" id="btn-play-again">
+            Play Again
+        </button>
+    </div>
+</div>
+
+<!--
+    NOTE: The piece-selection popup modal that previously lived here has
+    been removed. Piece selection now happens by clicking directly on a
+    highlighted ("glowing") piece on the board or on its avatar-card dot.
+    See js/game.js (doMove, onBoardClick, onAvatarClick) and
+    js/ui.js (setSelectionHint) for the new flow. A small hint banner is
+    injected above the dice area automatically — no static markup needed.
+-->
+
+<script src="js/api.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
