@@ -1,268 +1,312 @@
-# 🎲 Ludo Game - DSA Project
+# 🎲 Ludo Game
 
-## 📚 Overview
-A complete Ludo Board Game implementation in **C++** demonstrating the application of **Data Structures and Algorithms (DSA)**. Developed as a semester project for the DSA course at Namal University Mianwali.
+> A modern **Graphical User Interface (GUI)** implementation of the classic Ludo board game developed in **C++** as a **Data Structures & Algorithms (DSA)** semester project at **Namal University Mianwali**.
 
----
+<p align="center">
+  <img src="docs/screenshots/game-board.png" alt="Ludo Game Screenshot" width="800"/>
+</p>
 
-## ✨ Features
+<p align="center">
 
-- ✅ **2-4 Players Support**
-- ✅ **Interactive Console & Web Interface**
-- ✅ **Dice Rolling Mechanism**
-- ✅ **Token Movement with Collision Logic**
-- ✅ **Safe & Star Positions**
-- ✅ **Player Elimination Logic**
-- ✅ **Win Condition Detection**
-- ✅ **Turn Management System**
-- ✅ **REST API Communication**
-- ✅ **Web Frontend Interface**
-- ✅ **Bot AI Support**
-- ✅ **Demo Mode (No Backend Required)**
+![C++](https://img.shields.io/badge/C++-17-blue)
+![CMake](https://img.shields.io/badge/CMake-3.16+-green)
+![DSA Project](https://img.shields.io/badge/Project-Data%20Structures%20%26%20Algorithms-orange)
+![GUI](https://img.shields.io/badge/Interface-GUI-success)
+
+</p>
 
 ---
 
-## 🛠️ Technologies Used
+# 📖 Overview
 
-### Backend
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| **C++** | Core game logic | C++17 |
-| **CMake** | Build system | 3.16+ |
-| **POSIX Sockets** | HTTP Server | - |
-| **STL** | Standard Library | - |
+This project is a modern implementation of the classic **Ludo Board Game**, developed to demonstrate practical applications of **Data Structures**, **Algorithms**, **Object-Oriented Programming**, and **Software Design Principles**.
 
-### Frontend
-| Technology | Purpose |
-|------------|---------|
-| **HTML5** | Page structure |
-| **CSS3** | Styling & animations |
-| **JavaScript (ES6)** | User interaction |
-| **Canvas API** | Board rendering |
-
-### Communication
-| Technology | Purpose |
-|------------|---------|
-| **REST API** | Frontend-Backend communication |
-| **JSON** | Data exchange format |
-| **HTTP/1.1** | Application protocol |
+The application features an interactive graphical interface, supports **2–4 players**, includes **Bot AI**, implements **REST API communication**, and follows a modular software architecture.
 
 ---
 
-## 🛠️ Data Structures Used
+# ✨ Features
 
-| Data Structure | Purpose | Complexity |
-|----------------|---------|------------|
-| **Graph** | Board path representation | O(V+E) traversal |
-| **Adjacency List** | Efficient board traversal | O(V+E) |
-| **Queue** | Player turn management | O(1) push/pop |
-| **Vector** | Dynamic token/player storage | O(1) access |
-| **Set** | Safe/star cell lookup | O(log n) |
-
----
-
-## 🔢 Algorithms Implemented
-
-| Algorithm | Application | Complexity |
-|-----------|-------------|------------|
-| **BFS (Breadth-First Search)** | Pathfinding and move validation | O(V+E) |
-| **Circular Queue** | Turn rotation | O(1) operations |
-| **Collision Detection** | Token interactions | O(n) |
-| **Random Generation** | Dice rolls (1-6) | O(1) |
+- 🎮 Interactive Graphical User Interface
+- 👥 Supports 2–4 Players
+- 🤖 Bot AI Support
+- 🎲 Random Dice Rolling
+- 🚶 Token Movement
+- ⚔️ Collision & Capture Logic
+- ⭐ Safe and Star Positions
+- 🔄 Automatic Turn Management
+- 🏆 Win Condition Detection
+- 🌐 REST API Communication
+- 💻 Demo Mode (No Backend Required)
 
 ---
 
-## 🎯 OOP Concepts Applied
+# 🛠 Technologies Used
 
-| Concept | Implementation |
-|---------|----------------|
-| **Encapsulation** | Private data with public interfaces |
-| **Inheritance** | GameEntity → Piece, Player |
-| **Polymorphism** | Virtual functions for runtime behavior |
-| **Abstraction** | Clean interfaces hiding complex logic |
-
----
-
-## 🎨 Design Patterns Used
-
-| Pattern | Implementation | Benefit |
-|---------|---------------|---------|
-| **Observer** | GameState → UI notifications | Loose coupling |
-| **Strategy** | Dice rolling strategies | Runtime algorithm swap |
-| **State** | Game phase management | Clear transitions |
+| Category | Technologies |
+|----------|--------------|
+| Language | C++17 |
+| Build System | CMake |
+| Backend | POSIX Sockets |
+| Frontend | HTML5, CSS3, JavaScript |
+| Graphics | Canvas API |
+| Communication | REST API, JSON, HTTP |
 
 ---
 
-## 📁 Project Structure
+# 📚 Data Structures & Algorithms
+
+### Data Structures
+
+- Graph
+- Adjacency List
+- Queue
+- Vector
+- Set
+
+### Algorithms
+
+- Breadth First Search (BFS)
+- Circular Queue
+- Collision Detection
+- Random Number Generation
+
+---
+
+# 🏗 Object-Oriented Programming Concepts
+
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
+
+---
+
+# 🎨 Design Patterns
+
+- Observer Pattern
+- Strategy Pattern
+- State Pattern
+
+---
+
+# 📂 Project Structure
+
+```text
 LudoGame/
-├── backend/ # C++ Backend
-│ ├── include/ # Header files
-│ │ ├── Board.h
-│ │ ├── Dice.h
-│ │ ├── GameEngine.h
-│ │ ├── GameState.h
-│ │ ├── HttpServer.h
-│ │ ├── Observer.h
-│ │ ├── Piece.h
-│ │ └── Player.h
-│ ├── src/ # Source files
-│ │ ├── Board.cpp
-│ │ ├── Dice.cpp
-│ │ ├── GameEngine.cpp
-│ │ ├── GameState.cpp
-│ │ ├── HttpServer.cpp
-│ │ ├── Piece.cpp
-│ │ └── Player.cpp
-│ ├── main.cpp
-│ └── CMakeLists.txt
-├── frontend/ # Web Frontend
-│ ├── index.html
-│ ├── css/
-│ │ ├── style.css
-│ │ ├── board.css
-│ │ └── ui.css
-│ └── js/
-│ ├── api.js
-│ ├── board.js
-│ ├── demo.js
-│ ├── game.js
-│ └── ui.js
-├── docs/ # Documentation
-│ └── PIECE_SELECTION_FLOW.md
-├── DSA_Ludo_Game.pdf # Complete Project Report
-└── README.md # This File
-
-text
+│
+├── backend/
+│   ├── include/
+│   ├── src/
+│   ├── main.cpp
+│   └── CMakeLists.txt
+│
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   └── index.html
+│
+├── docs/
+│   ├── screenshots/
+│   └── documentation/
+│
+├── DSA_Ludo_Game.pdf
+└── README.md
+```
 
 ---
 
-## 🚀 How to Build and Run
+# 🚀 Getting Started
 
-### Prerequisites
+## Prerequisites
+
 - CMake 3.16+
 - GCC 9+ or Clang 10+
-- C++17 Support
+- C++17 Compiler
 - Modern Web Browser
-
-### Build Backend
-
-```bash
-# Clone the repository
-git clone https://github.com/munawarali816/Ludo-Game-DSA.git
-cd Ludo-Game-DSA/LudoGame/backend
-
-# Configure CMake
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-
-# Build
-cmake --build build --parallel
-
-# Run the server
-./build/LudoServer 8080
-Run Frontend
-bash
-# Navigate to frontend
-cd ../frontend
-
-# Open in browser
-open index.html
-# or
-xdg-open index.html
-Demo Mode
-No backend required
-
-Click "Quick Demo" in the lobby
-
-Full JavaScript implementation
-
-🎮 How to Play
-Setup: Select 2-4 players from the lobby
-
-Roll Dice: Click the dice button or press 'r'
-
-Move Tokens: Roll a '6' to bring a token out of home
-
-Capture: Land on opponent's token to send it home
-
-Safe Cells: Star positions protect tokens from capture
-
-Bonus: Rolling a 6 gives an extra turn
-
-Win: First to get all 4 tokens to the center wins!
-
-🔄 Game Flow
-text
-Start Game
-    ↓
-Player 1 Rolls Dice (Strategy Pattern)
-    ↓
-Calculate Movable Pieces (BFS Validation)
-    ↓
-Highlight Movable Pieces
-    ↓
-Player Selects Piece (Click)
-    ↓
-Execute Move (Update Position)
-    ↓
-Check Capture (Scan Opponents)
-    ↓
-Check Win Condition
-    ↓
-Handle Bonus (Roll 6 → Bonus Turn)
-    ↓
-Next Player (Queue Rotation)
-    ↓
-... Until Winner!
-📊 Complexity Analysis
-Operation	Data Structure	Time Complexity
-Turn Rotation	Queue	O(1)
-Path Traversal	Graph (BFS)	O(V+E)
-Safe Cell Lookup	Set	O(log n)
-Token Storage	Vector	O(1)
-Move Validation	BFS	O(V+E)
-📡 API Endpoints
-Method	Endpoint	Request Body	Purpose
-GET	/state	-	Get full game state
-POST	/add-player	{name, color}	Add player
-POST	/start	-	Start game
-POST	/roll	{playerID}	Roll dice
-POST	/move	{playerID, pieceID}	Move piece
-POST	/skip	-	Skip turn
-Example API Call
-bash
-# Roll dice
-curl -X POST http://localhost:8080/roll \
-  -H "Content-Type: application/json" \
-  -d '{"playerID": "0"}'
-
-# Response
-{
-  "roll": 6,
-  "state": { ... }
-}
 
 ---
 
-## 📝 How to Add This README
-
-### Method 1: On GitHub (Easiest)
-1. Go to: https://github.com/munawarali816/Ludo-Game-DSA
-2. Click **"Add README"** button
-3. Copy and paste the entire content above
-4. Click **"Commit changes"**
-
-### Method 2: Through Git (If already cloned)
+## Clone Repository
 
 ```bash
-# Navigate to project
-cd "C:\Users\namal\Documents\DS_COURCE\LudoGame_v6 (2)\LudoGame_v6"
+git clone https://github.com/munawarali816/Ludo-Game-DSA.git
+```
 
-# Create README file
-notepad README.md
+---
 
-# Copy and paste the content above, save and close
+## Build Backend
 
-# Add, commit, push
-git add README.md
-git commit -m "Add comprehensive README for Ludo Game project"
-git push origin main
+```bash
+cd LudoGame/backend
+
+cmake -B build
+
+cmake --build build
+```
+
+---
+
+## Run Server
+
+```bash
+./build/LudoServer 8080
+```
+
+---
+
+## Launch Frontend
+
+Open
+
+```text
+frontend/index.html
+```
+
+in your preferred web browser.
+
+---
+
+# 🎮 Gameplay
+
+1. Select **2–4 players**.
+2. Start the game.
+3. Roll the dice.
+4. Move one of the highlighted pieces.
+5. Capture opponents by landing on their token.
+6. Use safe cells strategically.
+7. Get all four pieces to the center to win.
+
+---
+
+# 🔄 Game Workflow
+
+```mermaid
+flowchart TD
+
+A[Start Game]
+
+A --> B[Player Rolls Dice]
+
+B --> C[Calculate Valid Moves]
+
+C --> D[Player Selects Piece]
+
+D --> E[Move Piece]
+
+E --> F{Capture Opponent?}
+
+F -->|Yes| G[Send Token Home]
+
+F -->|No| H[Continue]
+
+G --> I[Check Winner]
+
+H --> I
+
+I --> J{Rolled 6?}
+
+J -->|Yes| B
+
+J -->|No| K[Next Player]
+
+K --> B
+```
+
+---
+
+# 📡 REST API
+
+| Method | Endpoint | Purpose |
+|---------|----------|----------|
+| GET | `/state` | Retrieve current game state |
+| POST | `/add-player` | Add a new player |
+| POST | `/start` | Start the game |
+| POST | `/roll` | Roll the dice |
+| POST | `/move` | Move a selected piece |
+| POST | `/skip` | Skip current turn |
+
+---
+
+# 📸 Screenshots
+
+## Main Menu
+
+> Add screenshot here
+
+---
+
+## Game Board
+
+> Add screenshot here
+
+---
+
+## Gameplay
+
+> Add screenshot here
+
+---
+
+## Winner Screen
+
+> Add screenshot here
+
+---
+
+# 📈 Future Improvements
+
+- 🌍 Online Multiplayer
+- 📱 Mobile Version
+- 🎵 Sound Effects
+- 💾 Save & Load Games
+- 🤖 Multiple AI Difficulty Levels
+- 📊 Player Statistics
+- 🌐 Cross-platform Support
+
+---
+
+# 🎓 Learning Outcomes
+
+This project strengthened practical knowledge of:
+
+- Data Structures & Algorithms
+- Graph Traversal
+- Object-Oriented Programming
+- REST API Development
+- Frontend–Backend Integration
+- Software Design Patterns
+- Team-based Software Development
+
+---
+
+# 👨‍💻 Developer
+
+**Munawar Ali**
+
+BS Computer Science Student
+
+Namal University Mianwali
+
+### Interests
+
+- Artificial Intelligence
+- Software Engineering
+- Data Structures & Algorithms
+- Open Source Development
+
+GitHub:
+
+https://github.com/munawarali816
+
+---
+
+# 📄 License
+
+This project was developed for educational purposes as a semester project at **Namal University Mianwali**.
+
+---
+
+# ⭐ Support
+
+If you found this project helpful or interesting, consider giving it a ⭐ on GitHub.
